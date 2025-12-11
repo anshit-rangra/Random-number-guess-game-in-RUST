@@ -1,47 +1,39 @@
 use std::io;
-use rand::Rng;
-use std::cmp::Ordering;
 
 fn main() {
-    
-    println!("Guess a number = ");
+    // Declaring variables
+    let mut weight = String::new();
+    let mut height = String::new();
 
-    // getting a random number using rand::rng() function
-    let random: u32 = rand::rng().random_range(1..=100);
+    // Taking input from user - Height and Weight
 
-    loop {
+    println!("Enter you weight in KG's = ");
 
-    // Declare a variable of type string
-    let mut guess = String::new();
+    io::stdin().read_line(&mut weight).expect("Machine Error");
 
-    // taking input using io library stdin() function .read_line() method and &mut giving permission to mutate, and guess stand for the variable append to guess variable. .expect() for crash error
-    io::stdin().read_line(&mut guess).expect("Machine error, crash occur");
+    println!("Enter you height in term of meters = ");
+    io::stdin().read_line(&mut height).expect("Machine Error");
 
-    // after getting a number input , let's change the guess in number from string;
+    // showding --- change the type of input | handling exception also
 
-    // expect will crash our code , so we can use match here, to check the result is OK or ERROR
-    let guess: u32 = match guess.trim().parse() {
-        Ok(num) => num,
+    let height: f32 = match height.trim().parse() {
+        Ok(height) => height,
         Err(_) => {
-            println!("Invalid input Enter valid input = ");
-            continue;
-        },
+            println!("Invalid height");
+            return;
+        }
     };
 
-    // now let's compare the guess variable with random number.
-    // the match is like switch case 
-    match guess.cmp(&random) {
-        Ordering::Equal => {
-            println!("You won");
-            break;
-        },
-        Ordering::Greater => {
-            println!("Guess a smaller number = ");
-        },
-        Ordering::Less => {
-            println!("Guess a greater number = ");
+    let weight: f32 = match weight.trim().parse() {
+        Ok(weight) => weight,
+        Err(_) => {
+            println!("Invalid weight");
+            return;
         }
-    }
-    }
+    };
+
+    let bmi: f32 = weight / height.powf(2_f32);
+
+    println!("The BMI I calculated using weight {weight} and height {height} is {bmi}");
 
 }
