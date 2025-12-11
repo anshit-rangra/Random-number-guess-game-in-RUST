@@ -31,11 +31,16 @@ fn main() {
 
     let ans = check_winner(input, random, options);
 
-    if ans == true {
-        println!("You win the game because you choose {} and computer choose {}", options[input] , options[random]);
-    } else {
-        println!("You lose the game because you choose {} and computer choose {}", options[input] , options[random]);
-    }
+ match ans {
+    true => println!(
+        "You win the game because you chose {} and computer chose {}", 
+        options[input], options[random]
+    ),
+    false => println!(
+        "You lose the game because you chose {} and computer chose {}", 
+        options[input], options[random]
+    ),
+}
 
    
 
