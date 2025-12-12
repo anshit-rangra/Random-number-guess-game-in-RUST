@@ -1,20 +1,36 @@
 use std::io;
 
 fn main() {
-    let mut input = String::new();
-    println!("Enter number for printing table = ");
-    io::stdin().read_line(&mut input).expect("machine error");
-
-    let input: i32 = match input.trim().parse() {
+    let mut units = String::new();
+    let mut amount: i32 = 0;
+    
+    println!("Enter the units = ");
+    io::stdin().read_line(&mut units).expect("Machine error");
+    let mut units: i32 = match units.trim().parse() {
         Ok(num) => num,
         Err(_) => {
-            println!("Invalid input");
+            println!("Invalid input !");
             return;
         }
     };
 
-    for i in 1..=10 {
-        println!("{input} X {i} = {}", input*i);
+    if units > 100 {
+        amount += (units - 100) * 50;
+        units = 100;
     }
+
+    if units > 75 {
+        amount += (units - 75) * 40;
+        units = 75;
+    }
+
+    if units > 50 {
+        amount += (units - 50) * 30;
+        units = 50;
+    }
+
+    amount += units * 20;
+
+    println!("I calculated your bill and your bill according to your units is = {amount}");
 
 }
