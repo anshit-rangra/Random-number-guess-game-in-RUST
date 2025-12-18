@@ -1,16 +1,56 @@
+use std::{cmp::Ordering, io};
 
 
-fn main() {
-    
-    let mut str = String::from("Hello");
-    let s1 = add_str(&mut str);
-    
-    println!("{str}");
-    println!("{s1}");
-    
+#[derive(Debug)]
+
+enum NumberKind {
+    NegativeEven,
+    NegativeOdd,
+    Zero,
+    PositiveEven,
+    PositiveOdd,
 }
 
-fn add_str(str: &mut String) -> String {
-    str.push_str(" World");
-    str.to_string()
+fn main() {
+
+    loop {
+    
+    let mut num = String::new();
+    println!("Enter any number or q to exit = ");
+    io::stdin().read_line(&mut num).expect("Machine error");
+
+    if num.trim() == "q" {
+        println!("Program end !!");
+        break;
+    }
+
+    let num = match num.trim().parse::<i64>() {
+        Ok(num) => num,
+        Err(_) => {
+            println!("Invalid Input");
+            continue;
+        }
+    };
+
+    let result = classify(num);
+
+    println!("Your given number is {:?}", result);
+
+    }
+
+
+}
+
+
+
+fn classify(n: i64) -> NumberKind {
+
+    match n.cmp(&0) {
+        Ordering::Less if n % 2 == 0 => NumberKind::NegativeEven,
+        Ordering::Less => NumberKind::NegativeOdd,
+        Ordering::Equal => NumberKind::Zero,
+        Ordering::Greater if n % 2 == 0 => NumberKind::PositiveEven,
+        Ordering::Greater => NumberKind::PositiveOdd,
+    }
+
 }
